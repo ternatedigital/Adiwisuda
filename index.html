@@ -153,7 +153,7 @@ body>main,body>footer{position:relative;z-index:1}
 #adm label{display:block;font-size:14px;font-weight:600;color:var(--gold2);margin-bottom:8px}
 #adm textarea{width:100%;min-height:170px;padding:14px 16px;border-radius:18px;border:1px solid var(--gb);background:var(--well);color:var(--ink);font:400 16px/1.6 'Plus Jakarta Sans',sans-serif;resize:vertical}
 #adm textarea:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
-#adm .hint{font-size:13.5px;color:var(--mute);margin:8px 0 0}
+#adm .ah{font-size:13.5px;color:var(--mute);margin:8px 0 0}
 #list{display:grid;gap:10px;margin-top:16px}
 .gr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 14px;align-items:center;padding:14px 16px;border-radius:18px;border:1px solid var(--gb);background:var(--glass)}
 .gr b{font-size:17px;letter-spacing:-.02em}.gr small{display:block;font-size:12.5px;color:var(--mute);overflow-wrap:anywhere}
@@ -170,12 +170,12 @@ body>main,body>footer{position:relative;z-index:1}
 <div class="glass">
 <label for="names">Daftar tamu</label>
 <textarea id="names" spellcheck="false">Paman Al dan Istri</textarea>
-<p class="hint">Boleh tambahkan nomor WhatsApp di akhir baris agar langsung terkirim ke orangnya, contoh: <b style="color:var(--ink)">Pak Budi dan Keluarga 081234567890</b>. Tanda baca seperti titik dan koma tidak ikut tampil.</p>
+<p class="ah">Boleh tambahkan nomor WhatsApp di akhir baris agar langsung terkirim ke orangnya, contoh: <b style="color:var(--ink)">Pak Budi dan Keluarga 081234567890</b>. Tanda baca seperti titik dan koma tidak ikut tampil.</p>
 </div>
 <div class="glass">
 <label for="tpl">Pesan WhatsApp</label>
 <textarea id="tpl" style="min-height:260px"></textarea>
-<p class="hint">{nama} diganti nama tamu dan {link} diganti link undangannya.</p>
+<p class="ah">{nama} diganti nama tamu dan {link} diganti link undangannya.</p>
 <button class="btn" id="rst" type="button" style="margin-top:12px;min-height:44px;font-size:13.5px"><i></i>Kembalikan pesan awal</button>
 </div>
 <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:28px">
@@ -183,7 +183,7 @@ body>main,body>footer{position:relative;z-index:1}
 <button class="btn f" id="cpall" type="button"><i></i>Salin semua link</button>
 </div>
 <div id="list"></div>
-<p class="hint" style="margin-top:22px">Halaman ini hanya terbuka lewat link yang berakhiran #kelola. Link tamu otomatis memakai alamat tempat undangan ini dibuka. Tamu yang membuka link biasa tidak akan melihatnya.</p>
+<p class="ah" style="margin-top:22px">Halaman ini hanya terbuka lewat link yang berakhiran #kelola. Link tamu otomatis memakai alamat tempat undangan ini dibuka. Tamu yang membuka link biasa tidak akan melihatnya.</p>
 </div></section>
 
 <main id="deck">
@@ -393,7 +393,7 @@ let G=[];
 function msg(g){return $t.value.split('{nama}').join(g.shown).split('{link}').join(g.link)}
 function render(){
   G=parse();document.getElementById('cnt').textContent='('+G.length+')';
-  $l.innerHTML=G.map((g,i)=>'<div class="gr"><div><b>'+esc(g.shown)+'</b><small>'+esc(g.link)+(g.ph?' · +'+esc(g.ph):'')+'</small></div><div class="ac"><button class="btn cp" type="button" data-i="'+i+'"><i></i>Salin link</button><a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/'+esc(g.ph)+'?text='+encodeURIComponent(msg(g))+'"><i></i>Kirim WA</a><a class="btn" target="_blank" rel="noopener" href="'+esc(g.link)+'"><i></i>Lihat</a></div></div>').join('')||'<p class="hint">Belum ada nama.</p>';
+  $l.innerHTML=G.map((g,i)=>'<div class="gr"><div><b>'+esc(g.shown)+'</b><small>'+esc(g.link)+(g.ph?' · +'+esc(g.ph):'')+'</small></div><div class="ac"><button class="btn cp" type="button" data-i="'+i+'"><i></i>Salin link</button><a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/'+esc(g.ph)+'?text='+encodeURIComponent(msg(g))+'"><i></i>Kirim WA</a><a class="btn" target="_blank" rel="noopener" href="'+esc(g.link)+'"><i></i>Lihat</a></div></div>').join('')||'<p class="ah">Belum ada nama.</p>';
   $l.querySelectorAll('.btn').forEach(el=>el.classList.add('pr'));
   store('fk-names',$n.value);store('fk-tpl',$t.value);
 }
